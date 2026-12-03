@@ -1,9 +1,3 @@
-/* ============================================================
-   Donut Lab — ShopeeFood Merchant OS (versi sederhana)
-   Struktur mengikuti workspace merchant food delivery: ringkasan,
-   pesanan, dapur, pengantaran, dan operasional. Tanpa backend.
-   ============================================================ */
-
 const pageNames = {
   overview: 'Ringkasan',
   orders: 'Pesanan',
