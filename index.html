@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ee4d2d" />
+  <title>Donut Lab · ShopeeFood Merchant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" data-page="overview">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">donut<span class="brand-sub">SHOPEEFOOD PARTNER</span></span>
+      </a>
+
+      <button class="branch" data-page="settings" title="Buka pengaturan cabang">
+        <span class="branch-icon">📍</span>
+        <span class="branch-text"><b>Donut Lab</b><small>Bandung</small></span>
+        <span class="branch-status" id="branchStatus">BUKA</span>
+      </button>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">🏠</span> Ringkasan</button>
+      </nav>
+
+      <div class="nav-label nav-spaced">PENJUALAN</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="orders"><span class="nav-icon">🧾</span> Pesanan <i class="nav-count">9</i></button>
+        <button class="nav-item" data-page="scheduled"><span class="nav-icon">⏰</span> Pesanan Terjadwal</button>
+        <button class="nav-item" data-page="menu"><span class="nav-icon">🍩</span> Menu &amp; produk</button>
+      </nav>
+
+      <div class="nav-label nav-spaced">DAPUR</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="kitchen"><span class="nav-icon">👨‍🍳</span> Dapur / KDS <i class="live-dot"></i></button>
+      </nav>
+
+      <div class="nav-label nav-spaced">PENGANTARAN</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="driver"><span class="nav-icon">🛵</span> Antar ke Lokasi <i class="nav-count" id="serveCount">2</i></button>
+        <button class="nav-item" data-page="batalkan-pesanan"><span class="nav-icon">🚫</span> Batalkan Pesanan</button>
+      </nav>
+
+      <div class="nav-label nav-spaced">OPERASIONAL</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="inventory"><span class="nav-icon">📦</span> Persediaan</button>
+        <button class="nav-item" data-page="recipes"><span class="nav-icon">📖</span> Resep / BOM</button>
+        <button class="nav-item" data-page="procurement"><span class="nav-icon">🛒</span> Pengadaan</button>
+        <button class="nav-item" data-page="finance"><span class="nav-icon">💰</span> Keuangan</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">📊</span> Laporan</button>
+        <button class="nav-item" data-page="alerts"><span class="nav-icon">🔔</span> Alert Center</button>
+        <button class="nav-item" data-page="audit"><span class="nav-icon">🕘</span> Audit log</button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Pengaturan</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon">💬</span>
+          <b>Butuh bantuan?</b>
+          <small>Tim kami siap membantu.</small>
+          <button data-action="support">Hubungi support →</button>
+        </div>
+        <button class="profile" data-page="settings" title="Buka pengaturan profil">
+          <span class="avatar">DA</span>
+          <span><b>Dina Amalia</b><small>Owner</small></span>
+          <span class="more">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Buka menu navigasi">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Ringkasan</b></div>
+        <div class="top-actions">
+          <button class="global-search" type="button" data-action="search" aria-label="Cari (Ctrl+K)">
+            <span class="gs-icon">⌕</span><span class="gs-text">Cari halaman, pesanan, menu…</span><kbd>Ctrl K</kbd>
+          </button>
+          <button class="open-status" id="openStatus" type="button" data-action="toggle-open" aria-pressed="true">
+            <i></i><span id="osName">ShopeeFood</span><span class="os-sep">·</span><b id="osState">BUKA</b>
+          </button>
+          <button class="icon-btn notification" type="button" data-page="alerts" aria-label="Notifikasi & peringatan">🔔<i></i></button>
+          <button class="top-avatar" type="button" data-page="settings" title="Pengaturan profil">DA</button>
+        </div>
+      </header>
+      <section class="page-content" id="pageContent"></section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navigasi cepat">
+      <button class="nav-item" data-page="overview"><span>🏠</span><em>Ringkasan</em></button>
+      <button class="nav-item" data-page="orders"><span>🧾</span><em>Pesanan</em></button>
+      <button class="nav-item" data-page="kitchen"><span>👨‍🍳</span><em>Dapur</em></button>
+      <button class="nav-item" data-page="menu"><span>🍩</span><em>Menu</em></button>
+      <button class="nav-item" data-action="open-sidebar"><span>☰</span><em>Lainnya</em></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-box" role="dialog" aria-modal="true" aria-label="Pencarian global">
+      <div class="search-head">
+        <input class="input" id="searchInput" type="search" placeholder="Cari halaman, pesanan, atau menu donat…" autocomplete="off" />
+        <button class="icon-btn" data-action="close-search" aria-label="Tutup pencarian">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
